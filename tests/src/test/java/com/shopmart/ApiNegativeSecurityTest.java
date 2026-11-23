@@ -16,7 +16,7 @@ import java.util.UUID;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-@DisplayName("Person 2: API & Negative/Security Testing")
+@DisplayName("API & Negative/Security Testing")
 class ApiNegativeSecurityTest {
 
     private static final String BASE_URL = System.getProperty("app.url", "http://127.0.0.1:3000");
@@ -37,7 +37,8 @@ class ApiNegativeSecurityTest {
             HttpResponse<String> res = CLIENT.send(req, HttpResponse.BodyHandlers.ofString());
             serverUp = (res.statusCode() == 200);
         } catch (Exception e) {
-            System.err.println("[ApiNegativeSecurityTest] checkServer failed: " + e.getClass().getName() + " - " + e.getMessage());
+            System.err.println(
+                    "[ApiNegativeSecurityTest] checkServer failed: " + e.getClass().getName() + " - " + e.getMessage());
             serverUp = false;
         }
     }
@@ -122,10 +123,10 @@ class ApiNegativeSecurityTest {
 
     @ParameterizedTest(name = "SQLi payload resilience: {0}")
     @ValueSource(strings = {
-        "' OR '1'='1",
-        "admin@shopmart.test' --",
-        "'; DROP TABLE users; --",
-        "1' UNION SELECT * FROM users --"
+            "' OR '1'='1",
+            "admin@shopmart.test' --",
+            "'; DROP TABLE users; --",
+            "1' UNION SELECT * FROM users --"
     })
     @DisplayName("Security: SQL Injection payloads do not crash /api/register with 500")
     void testSqlInjectionResilience(String payload) throws Exception {
@@ -135,8 +136,7 @@ class ApiNegativeSecurityTest {
         String email = UUID.randomUUID().toString().substring(0, 6) + "@exploit.test";
         String body = String.format(
                 "{\"name\":\"%s\",\"email\":\"%s\",\"password\":\"validPass123\"}",
-                safeJsonPayload, email
-        );
+                safeJsonPayload, email);
 
         HttpRequest req = HttpRequest.newBuilder()
                 .uri(URI.create(BASE_URL + "/api/register"))

@@ -15,7 +15,7 @@ import java.util.UUID;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-@DisplayName("Shahriyar: Database Integrity Testing (SQLite)")
+@DisplayName("Database Integrity Testing (SQLite)")
 class DatabaseIntegrityTest {
 
     private Connection conn;
@@ -43,7 +43,7 @@ class DatabaseIntegrityTest {
     void testRequiredTablesExist() throws SQLException {
         Set<String> tables = new HashSet<>();
         try (Statement stmt = conn.createStatement();
-             ResultSet rs = stmt.executeQuery("SELECT name FROM sqlite_master WHERE type='table';")) {
+                ResultSet rs = stmt.executeQuery("SELECT name FROM sqlite_master WHERE type='table';")) {
             while (rs.next()) {
                 tables.add(rs.getString("name"));
             }
@@ -100,8 +100,9 @@ class DatabaseIntegrityTest {
     @Test
     @DisplayName("Foreign key constraint blocks orphaned product")
     void testForeignKeyBlocksOrphanedProduct() {
-        String sql = "INSERT INTO products (id, name, slug, description, price, stock, images, categoryId, createdAt) " +
-                     "VALUES (?, ?, ?, ?, ?, ?, ?, ?, datetime('now'));";
+        String sql = "INSERT INTO products (id, name, slug, description, price, stock, images, categoryId, createdAt) "
+                +
+                "VALUES (?, ?, ?, ?, ?, ?, ?, ?, datetime('now'));";
         assertThrows(SQLException.class, () -> {
             try (PreparedStatement ps = conn.prepareStatement(sql)) {
                 ps.setString(1, UUID.randomUUID().toString());
@@ -134,7 +135,7 @@ class DatabaseIntegrityTest {
 
         try (PreparedStatement psProd = conn.prepareStatement(
                 "INSERT INTO products (id, name, slug, description, price, stock, images, categoryId, createdAt) " +
-                "VALUES (?, ?, ?, ?, ?, ?, ?, ?, datetime('now'));")) {
+                        "VALUES (?, ?, ?, ?, ?, ?, ?, ?, datetime('now'));")) {
             psProd.setString(1, prodId);
             psProd.setString(2, "Java Temp Product");
             psProd.setString(3, "java-temp-prod-" + prodId);
