@@ -6,7 +6,7 @@ import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-@DisplayName("Person 2: State Transition Testing")
+@DisplayName("State Transition Testing")
 class StateTransitionTest {
 
     @Test

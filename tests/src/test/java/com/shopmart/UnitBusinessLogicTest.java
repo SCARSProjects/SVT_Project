@@ -8,7 +8,7 @@ import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-@DisplayName("Shahriyar: Unit Testing (Business Logic)")
+@DisplayName("Unit Testing (Business Logic)")
 class UnitBusinessLogicTest {
 
     private CartStore cart;

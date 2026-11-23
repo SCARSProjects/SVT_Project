@@ -7,7 +7,7 @@ import org.junit.jupiter.params.provider.CsvSource;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-@DisplayName("Person 2: Equivalence Class Partitioning (ECP)")
+@DisplayName(" Equivalence Class Partitioning (ECP)")
 class EquivalencePartitioningTest {
 
     @ParameterizedTest(name = "ECP Registration: name=\"{0}\", email=\"{1}\", pass=\"{2}\" -> {3}")
@@ -15,10 +15,10 @@ class EquivalencePartitioningTest {
             "Shahriyar, user@shopmart.test, secure123, OK",
             "'', user@shopmart.test, secure123, All fields are required.",
             "NULL, user@shopmart.test, secure123, All fields are required.",
-            "Shahriyar, '', secure123, All fields are required.",
+            "Muhibul, '', secure123, All fields are required.",
             "Shahriyar, NULL, secure123, All fields are required.",
-            "Shahriyar, user@shopmart.test, '', All fields are required.",
-            "Shahriyar, user@shopmart.test, NULL, All fields are required.",
+            "Muhibul, user@shopmart.test, '', All fields are required.",
+            "Muhibul, user@shopmart.test, NULL, All fields are required.",
             "Shahriyar, invalid-email, secure123, Invalid email format.",
             "Shahriyar, user@shopmart.test, 12345, Password must be at least 6 characters."
     })
