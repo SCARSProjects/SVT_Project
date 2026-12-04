@@ -1,4 +1,4 @@
-package com.shopmart.shahriyar;
+package com.shopmart;
 
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;

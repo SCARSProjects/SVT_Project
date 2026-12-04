@@ -1,4 +1,4 @@
-package com.shopmart.shahriyar;
+package com.shopmart;
 
 import com.shopmart.AuthUtils;
 import com.shopmart.CartItem;

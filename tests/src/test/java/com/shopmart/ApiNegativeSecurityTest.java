@@ -1,4 +1,4 @@
-package com.shopmart.person2;
+package com.shopmart;
 
 import com.shopmart.CartItem;
 import com.shopmart.PriceUtils;
