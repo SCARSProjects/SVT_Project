@@ -29,7 +29,6 @@
             <groupId>org.mindrot</groupId>
             <artifactId>jbcrypt</artifactId>
             <version>0.4</version>
-            <scope>test</scope>
         </dependency>
     </dependencies>
 

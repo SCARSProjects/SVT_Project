@@ -1,7 +1,8 @@
 import bcrypt from 'bcryptjs';
 import { getDb, createCategory, createProduct, createUser, resetDatabase } from '../src/lib/db';
 
-const img = (seed: string) => `https://picsum.photos/seed/${seed}/600/600`;
+const catImg = (slug: string) => `/images/categories/${slug}.jpg`;
+const prodImg = (seed: string) => `/images/products/${seed}.jpg`;
 
 const categories = [
   { name: 'Electronics', slug: 'electronics', icon: 'Smartphone' },
@@ -75,7 +76,7 @@ async function main() {
   await createUser({ name: 'Demo Customer', email: 'demo@shopmart.test', password: demoPassword, role: 'CUSTOMER' });
 
   for (const cat of categories) {
-    const created = await createCategory({ name: cat.name, slug: cat.slug, icon: cat.icon, image: img(cat.slug) });
+    const created = await createCategory({ name: cat.name, slug: cat.slug, icon: cat.icon, image: catImg(cat.slug) });
 
     const items = productsByCategory[cat.slug];
     for (const p of items) {
@@ -86,7 +87,7 @@ async function main() {
         price: p.price,
         compareAtPrice: p.compareAtPrice ?? null,
         stock: Math.floor(Math.random() * 80) + 20,
-        images: [img(seedKey + '-1'), img(seedKey + '-2')].join(','),
+        images: prodImg(seedKey),
         categoryId: created.id,
         featured: !!p.featured,
       });
