@@ -1,8 +1,5 @@
 package com.shopmart;
 
-import com.shopmart.CartItem;
-import com.shopmart.CartStore;
-import com.shopmart.OrderStateMachine;
 import com.shopmart.OrderStateMachine.Status;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;

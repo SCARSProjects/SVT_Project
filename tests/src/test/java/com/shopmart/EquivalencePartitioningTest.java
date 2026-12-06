@@ -1,6 +1,5 @@
 package com.shopmart;
 
-import com.shopmart.AuthUtils;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
@@ -13,15 +12,15 @@ class EquivalencePartitioningTest {
 
     @ParameterizedTest(name = "ECP Registration: name=\"{0}\", email=\"{1}\", pass=\"{2}\" -> {3}")
     @CsvSource(nullValues = "NULL", value = {
-        "Shahriyar, user@shopmart.test, secure123, OK",
-        "'', user@shopmart.test, secure123, All fields are required.",
-        "NULL, user@shopmart.test, secure123, All fields are required.",
-        "Shahriyar, '', secure123, All fields are required.",
-        "Shahriyar, NULL, secure123, All fields are required.",
-        "Shahriyar, user@shopmart.test, '', All fields are required.",
-        "Shahriyar, user@shopmart.test, NULL, All fields are required.",
-        "Shahriyar, invalid-email, secure123, Invalid email format.",
-        "Shahriyar, user@shopmart.test, 12345, Password must be at least 6 characters."
+            "Shahriyar, user@shopmart.test, secure123, OK",
+            "'', user@shopmart.test, secure123, All fields are required.",
+            "NULL, user@shopmart.test, secure123, All fields are required.",
+            "Shahriyar, '', secure123, All fields are required.",
+            "Shahriyar, NULL, secure123, All fields are required.",
+            "Shahriyar, user@shopmart.test, '', All fields are required.",
+            "Shahriyar, user@shopmart.test, NULL, All fields are required.",
+            "Shahriyar, invalid-email, secure123, Invalid email format.",
+            "Shahriyar, user@shopmart.test, 12345, Password must be at least 6 characters."
     })
     @DisplayName("ECP: Registration input partitions")
     void testRegistrationEquivalencePartitions(String name, String email, String password, String expectedResult) {
@@ -30,9 +29,9 @@ class EquivalencePartitioningTest {
 
     @ParameterizedTest(name = "ECP Email Normalization: \"{0}\" -> \"{1}\"")
     @CsvSource({
-        "'  User@ShopMart.Com  ', user@shopmart.com",
-        "DEMO@TEST.ORG, demo@test.org",
-        "admin@shopmart.test, admin@shopmart.test"
+            "'  User@ShopMart.Com  ', user@shopmart.com",
+            "DEMO@TEST.ORG, demo@test.org",
+            "admin@shopmart.test, admin@shopmart.test"
     })
     @DisplayName("ECP: Email normalization equivalence classes")
     void testEmailNormalizationPartitions(String rawEmail, String expectedNormalized) {
