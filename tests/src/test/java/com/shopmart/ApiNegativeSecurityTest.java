@@ -1,7 +1,5 @@
 package com.shopmart;
 
-import com.shopmart.CartItem;
-import com.shopmart.PriceUtils;
 import org.junit.jupiter.api.Assumptions;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.DisplayName;

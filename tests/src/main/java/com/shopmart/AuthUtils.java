@@ -1,6 +1,7 @@
 package com.shopmart;
 
 import java.util.Locale;
+import org.mindrot.jbcrypt.BCrypt;
 
 public final class AuthUtils {
     private AuthUtils() {
@@ -26,5 +27,23 @@ public final class AuthUtils {
             return "Password must be at least 6 characters.";
         }
         return "OK";
+    }
+
+    public static boolean validatePasswordLength(String password) {
+        return password != null && password.length() >= 6;
+    }
+
+    public static String hashPassword(String rawPassword) {
+        if (rawPassword == null) {
+            throw new IllegalArgumentException("Password must not be null");
+        }
+        return BCrypt.hashpw(rawPassword, BCrypt.gensalt());
+    }
+
+    public static boolean verifyPassword(String rawPassword, String hashedPassword) {
+        if (rawPassword == null || hashedPassword == null) {
+            return false;
+        }
+        return BCrypt.checkpw(rawPassword, hashedPassword);
     }
 }

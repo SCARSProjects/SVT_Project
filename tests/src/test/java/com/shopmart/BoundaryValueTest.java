@@ -1,9 +1,5 @@
 package com.shopmart;
 
-import com.shopmart.AuthUtils;
-import com.shopmart.CartItem;
-import com.shopmart.CartStore;
-import com.shopmart.PriceUtils;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
