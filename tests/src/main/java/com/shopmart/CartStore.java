@@ -1,9 +1,8 @@
 package com.shopmart;
 
 import java.util.ArrayList;
-import java.util.LinkedHashMap;
+import java.util.Collections;
 import java.util.List;
-import java.util.Map;
 
 public class CartStore {
     public enum State {
@@ -12,93 +11,75 @@ public class CartStore {
         CHECKED_OUT
     }
 
-    private final Map<String, Integer> quantities = new LinkedHashMap<>();
-    private final Map<String, CartItem> itemsByVariant = new LinkedHashMap<>();
+    private final List<CartItem> items = new ArrayList<>();
     private State state = State.EMPTY;
 
     public State getState() {
         return state;
     }
 
-    public void addItem(CartItem item, int quantity) {
+    public void addItem(CartItem item, int qty) {
         if (state == State.CHECKED_OUT) {
             throw new IllegalStateException("Cannot add items after checkout");
         }
         if (item == null) {
             throw new IllegalArgumentException("Item must not be null");
         }
-        if (quantity < 0) {
-            quantity = 0;
-        }
-        if (quantity == 0) {
-            if (quantities.isEmpty()) {
-                state = State.EMPTY;
-            }
+        if (item.getStock() == 0 || qty <= 0) {
             return;
         }
-        int storedQuantity = Math.min(quantity, item.getStock());
-        String key = item.variantKey();
-        int mergedQuantity = quantities.getOrDefault(key, 0) + storedQuantity;
-        quantities.put(key, Math.min(mergedQuantity, item.getStock()));
-        itemsByVariant.put(key, item);
-        state = State.ACTIVE;
+        for (CartItem existing : items) {
+            if (existing.getKey().equals(item.getKey())) {
+                existing.setQuantity(Math.min(existing.getQuantity() + qty, existing.getStock()));
+                this.state = State.ACTIVE;
+                return;
+            }
+        }
+        item.setQuantity(Math.min(qty, item.getStock()));
+        items.add(item);
+        this.state = State.ACTIVE;
     }
 
-    public void removeItem(String itemId) {
+    public void removeItem(String key) {
         if (state == State.CHECKED_OUT) {
             throw new IllegalStateException("Cannot modify a checked-out cart");
         }
-        quantities.keySet().removeIf(key -> key.startsWith(itemId + "|") || key.equals(itemId));
-        itemsByVariant.keySet().removeIf(key -> key.startsWith(itemId + "|") || key.equals(itemId));
-        state = quantities.isEmpty() ? State.EMPTY : State.ACTIVE;
+        items.removeIf(i -> i.getKey().equals(key));
+        this.state = items.isEmpty() ? State.EMPTY : State.ACTIVE;
     }
 
-    public void checkout() {
-        if (state == State.EMPTY) {
-            throw new IllegalStateException("Cannot checkout an empty cart");
+    public void updateQuantity(String key, int qty) {
+        for (CartItem item : items) {
+            if (item.getKey().equals(key)) {
+                int clamped = Math.max(1, Math.min(qty, item.getStock()));
+                item.setQuantity(clamped);
+                return;
+            }
         }
-        if (state == State.CHECKED_OUT) {
-            throw new IllegalStateException("Cart is already checked out");
-        }
-        state = State.CHECKED_OUT;
-    }
-
-    public void updateQuantity(String itemId, int requestedQuantity) {
-        if (state == State.CHECKED_OUT) {
-            throw new IllegalStateException("Cannot modify a checked-out cart");
-        }
-        String key = itemsByVariant.keySet().stream()
-                .filter(candidate -> candidate.startsWith(itemId + "|") || candidate.equals(itemId))
-                .findFirst()
-                .orElse(null);
-        if (key == null) {
-            throw new IllegalArgumentException("Cart item not found");
-        }
-        CartItem item = itemsByVariant.get(key);
-        int quantity = Math.max(1, Math.min(requestedQuantity, item.getStock()));
-        quantities.put(key, quantity);
-    }
-
-    public int totalItems() {
-        return quantities.values().stream().mapToInt(Integer::intValue).sum();
-    }
-
-    public double totalPrice() {
-        return quantities.entrySet().stream()
-                .mapToDouble(entry -> itemsByVariant.get(entry.getKey()).getPrice() * entry.getValue())
-                .sum();
-    }
-
-    public List<CartItem> getItems() {
-        return new ArrayList<>(itemsByVariant.values());
     }
 
     public void clear() {
-        if (state == State.CHECKED_OUT) {
-            throw new IllegalStateException("Cannot modify a checked-out cart");
+        items.clear();
+        this.state = State.EMPTY;
+    }
+
+    public void checkout() {
+        if (state != State.ACTIVE || items.isEmpty()) {
+            throw new IllegalStateException("Cannot checkout an empty cart");
         }
-        quantities.clear();
-        itemsByVariant.clear();
-        state = State.EMPTY;
+        items.clear();
+        this.state = State.CHECKED_OUT;
+    }
+
+    public int totalItems() {
+        return items.stream().mapToInt(CartItem::getQuantity).sum();
+    }
+
+    public double totalPrice() {
+        return items.stream().mapToDouble(i -> i.getQuantity() * i.getPrice()).sum();
+    }
+
+    public List<CartItem> getItems() {
+        return Collections.unmodifiableList(items);
     }
 }

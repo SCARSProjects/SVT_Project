@@ -1,9 +1,11 @@
 package com.shopmart;
 
-import java.util.Locale;
 import org.mindrot.jbcrypt.BCrypt;
+import java.util.Locale;
 
 public final class AuthUtils {
+    public static final int MIN_PASSWORD_LENGTH = 6;
+
     private AuthUtils() {
     }
 
@@ -12,6 +14,24 @@ public final class AuthUtils {
             throw new IllegalArgumentException("Email must not be null");
         }
         return email.trim().toLowerCase(Locale.ROOT);
+    }
+
+    public static boolean validatePasswordLength(String password) {
+        return password != null && password.length() >= MIN_PASSWORD_LENGTH;
+    }
+
+    public static String hashPassword(String plaintext) {
+        if (plaintext == null || plaintext.isEmpty()) {
+            throw new IllegalArgumentException("Password cannot be empty.");
+        }
+        return BCrypt.hashpw(plaintext, BCrypt.gensalt(10));
+    }
+
+    public static boolean verifyPassword(String plaintext, String hashed) {
+        if (plaintext == null || hashed == null || hashed.isEmpty()) {
+            return false;
+        }
+        return BCrypt.checkpw(plaintext, hashed);
     }
 
     public static String validateRegistration(String name, String email, String password) {
@@ -23,27 +43,9 @@ public final class AuthUtils {
         if (!email.trim().matches("^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$")) {
             return "Invalid email format.";
         }
-        if (password.length() < 6) {
+        if (!validatePasswordLength(password)) {
             return "Password must be at least 6 characters.";
         }
         return "OK";
-    }
-
-    public static boolean validatePasswordLength(String password) {
-        return password != null && password.length() >= 6;
-    }
-
-    public static String hashPassword(String rawPassword) {
-        if (rawPassword == null) {
-            throw new IllegalArgumentException("Password must not be null");
-        }
-        return BCrypt.hashpw(rawPassword, BCrypt.gensalt());
-    }
-
-    public static boolean verifyPassword(String rawPassword, String hashedPassword) {
-        if (rawPassword == null || hashedPassword == null) {
-            return false;
-        }
-        return BCrypt.checkpw(rawPassword, hashedPassword);
     }
 }
