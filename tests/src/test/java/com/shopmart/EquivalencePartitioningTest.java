@@ -8,29 +8,19 @@ import org.junit.jupiter.params.provider.CsvSource;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-/**
- * Person 2 - Suite 5: Equivalence Class Partitioning (ECP)
- * Groups inputs into valid and invalid equivalence classes for registration and email normalization.
- */
 @DisplayName("Person 2: Equivalence Class Partitioning (ECP)")
 class EquivalencePartitioningTest {
 
     @ParameterizedTest(name = "ECP Registration: name=\"{0}\", email=\"{1}\", pass=\"{2}\" -> {3}")
     @CsvSource(nullValues = "NULL", value = {
-        // Partition 1: Valid equivalence class
         "Shahriyar, user@shopmart.test, secure123, OK",
-        // Partition 2: Missing / blank name
         "'', user@shopmart.test, secure123, All fields are required.",
         "NULL, user@shopmart.test, secure123, All fields are required.",
-        // Partition 3: Missing / blank email
         "Shahriyar, '', secure123, All fields are required.",
         "Shahriyar, NULL, secure123, All fields are required.",
-        // Partition 4: Missing password
         "Shahriyar, user@shopmart.test, '', All fields are required.",
         "Shahriyar, user@shopmart.test, NULL, All fields are required.",
-        // Partition 5: Invalid email format
         "Shahriyar, invalid-email, secure123, Invalid email format.",
-        // Partition 6: Password too short
         "Shahriyar, user@shopmart.test, 12345, Password must be at least 6 characters."
     })
     @DisplayName("ECP: Registration input partitions")

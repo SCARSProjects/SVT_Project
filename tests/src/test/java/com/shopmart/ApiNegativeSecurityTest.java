@@ -18,10 +18,6 @@ import java.util.UUID;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-/**
- * Person 2 - Suite 6: API & Negative / Security Testing
- * Uses Java 21 HttpClient to verify REST endpoints, auth guards, negative inputs, and SQLi resilience.
- */
 @DisplayName("Person 2: API & Negative/Security Testing")
 class ApiNegativeSecurityTest {
 
